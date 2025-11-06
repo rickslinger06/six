@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: six-security-library
+
+#jwt:
+#  secret: bc0ca4c88be9af55622e1da7259461954f90e2a80ff35a70902184c6ea355a1b
+#  issuer: item86.om
+#  expirationMs: 3600000
+#  audience: six-apps
+#  refreshExpirationMs: 86400000
+#  clientId: six-client-id
+
+
+

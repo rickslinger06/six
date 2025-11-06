@@ -1,0 +1,70 @@
+server:
+    port: 8082
+spring:
+  application:
+    name: six-service-files
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        concurrency: 1
+  #        max-concurrency: 5
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    url: jdbc:h2:file:/Users/rickstermuyco/h2/testDB-files   # in-memory DB
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update         # auto create/update tables
+    show-sql: true                 # show SQL in console
+  h2:
+    console:
+      enabled: true                # enable H2 web console
+      path: /h2-console            # access at localhost:8080/h2-console
+
+volumes-config:
+  currentVolume: volume2
+  volumes:
+    - name: volume1
+      mnt: /Users/rickstermuyco
+    - name: volume2
+      mnt: /Users/rickstermuyco
+
+jwt:
+  secret: bc0ca4c88be9af55622e1da7259461954f90e2a80ff35a70902184c6ea355a1b
+  issuer: item86.om
+  expirationMs: 3600000
+  audience: six-apps
+  refreshExpirationMs: 86400000
+  clientId: six-client-id
+
+security:
+  issuers:
+    - issuer: item86.om
+      userClaim: sub
+      audience: six-apps
+    - issuer: item86-others.om
+      userClaim: aud
+      audience: another-apps
+    - issuer: third-issuer.om
+      userClaim: oid
+      audience: third-apps
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+
+
